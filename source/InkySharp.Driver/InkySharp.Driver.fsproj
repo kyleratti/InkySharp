@@ -5,7 +5,7 @@
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <Authors>Kyle Ratti</Authors>
         <PackageProjectUrl>https://github.com/kyleratti/InkySharp</PackageProjectUrl>
-        <PackageLicenseFile>LICENSE</PackageLicenseFile>
+        <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/kyleratti/InkySharp</RepositoryUrl>
         <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
@@ -13,15 +13,20 @@
 
     <ItemGroup>
         <None Include="..\..\LICENSE" Pack="true" PackagePath="" />
-        <None Include=".\README.md" Pack="true" PackagePath="" />
+        <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
+        <None Include="..\..\README.md" Pack="true" PackagePath="" />
     </ItemGroup>
 
     <ItemGroup>
-        <Compile Include="GpioControllerWrapper.fs" />
-        <Compile Include="SpiDeviceWrapper.fs" />
-        <Compile Include="InkyImpressionDriver.fs" />
-        <Compile Include="InkyImpressionWrapper.fs" />
         <Compile Include="AssemblyInfo.fs" />
+        <Compile Include="Palette.fs" />
+        <Compile Include="Display.fs" />
+        <Compile Include="Orientation.fs" />
+        <Compile Include="Eeprom.fs" />
+        <Compile Include="ElectronicPaperDisplay.fs" />
+        <Compile Include="Display\InkyE673.fs" />
+        <Compile Include="DisplayClassifier.fs" />
+        <Compile Include="Inky.fs" />
     </ItemGroup>
 
     <ItemGroup>

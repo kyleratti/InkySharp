@@ -13,20 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        dotnet-version: ['9.0.x', '8.0.x']
+        dotnet-version: ['11.x']
     steps:
       - uses: actions/checkout@v2
       - uses: actions/setup-dotnet@v1
         with:
           dotnet-version: |
-            9.0.x
-            8.0.x
+            11.x
       - name: Install dependencies
         run: dotnet restore
         working-directory: ./source
       - name: Build
         run: dotnet build --configuration Release --no-restore
+        env:
+          SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
         working-directory: ./source
       - name: Test
         run: dotnet test --no-restore --verbosity normal
+        env:
+          SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
         working-directory: ./source

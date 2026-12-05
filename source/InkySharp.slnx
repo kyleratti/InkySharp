@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Driver/">
+    <Project Path="InkySharp.Driver.Extensions/InkySharp.Driver.Extensions.fsproj" />
+    <Project Path="InkySharp.Driver/InkySharp.Driver.fsproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+</Solution>

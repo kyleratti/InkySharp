@@ -19,14 +19,10 @@ jobs:
       - uses: actions/checkout@v3
         with:
           fetch-depth: '0' # Load entire history
-      - name: Set up .NET 9.0
+      - name: Set up .NET 11.0
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: '9.x'
-      - name: Set up .NET 8.0
-        uses: actions/setup-dotnet@v3
-        with:
-          dotnet-version: '8.x'
+          dotnet-version: '11.x'
       - run: dotnet tool restore
         working-directory: ./source
       - name: Generate Version
@@ -42,14 +38,19 @@ jobs:
       - run: dotnet restore
         working-directory: ./source
       - run: dotnet build --no-restore -c Release -p:Version=${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}
+        env:
+          SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
         working-directory: ./source
       - run: dotnet pack --no-build --no-restore --nologo --output=dist -c Release
+        env:
+          SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
         working-directory: ./source
-      - run: gh release create "v${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}" --notes-file CHANGELOG.md "dist/InkySharp.Driver.${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}.nupkg"
+      - run: gh release create "v${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}" --notes-file CHANGELOG.md "dist/InkySharp.Driver.${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}.nupkg" "dist/InkySharp.Driver.Extensions.${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}.nupkg"
         working-directory: ./source
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Publish to NuGet
-        run:
+        run: |
           dotnet nuget push "InkySharp.Driver.${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}.nupkg" --api-key=${{ secrets.NUGET_API_KEY }} --source=https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push "InkySharp.Driver.Extensions.${{ steps.generate-version.outputs.RELEASE_VERSION_NUMBER }}.nupkg" --api-key=${{ secrets.NUGET_API_KEY }} --source=https://api.nuget.org/v3/index.json --skip-duplicate
         working-directory: ./source/dist
